@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Info Cuaca</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Outfit', sans-serif;
+        background: #0c1222;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: -25%;
+        right: -15%;
+        width: 550px;
+        height: 550px;
+        background: radial-gradient(circle, rgba(20, 184, 166, 0.09) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: floatOrb1 16s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        bottom: -20%;
+        left: -12%;
+        width: 480px;
+        height: 480px;
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.06) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: floatOrb2 20s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      @keyframes floatOrb1 {
+        0%   { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(-70px, 50px) scale(1.18); }
+      }
+
+      @keyframes floatOrb2 {
+        0%   { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(55px, -35px) scale(1.12); }
+      }
+
+      h1 {
+        color: rgba(255, 255, 255, 0.18);
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 8px;
+        text-transform: uppercase;
+        position: relative;
+        z-index: 1;
+      }
+
+      h2 {
+        color: #f1f5f9;
+        margin-bottom: 34px;
+        font-size: 38px;
+        font-weight: 900;
+        position: relative;
+        z-index: 1;
+        letter-spacing: -1px;
+      }
+
+
+      input {
+        width: 340px;
+        max-width: 85vw;
+        padding: 16px 22px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        color: #f1f5f9;
+        font-size: 16px;
+        font-family: 'Outfit', sans-serif;
+        outline: none;
+        transition: all 0.35s ease;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        position: relative;
+        z-index: 1;
+        margin-bottom: 14px;
+      }
+
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.22);
+      }
+
+      input:focus {
+        border-color: rgba(20, 184, 166, 0.5);
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1), 0 6px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      button {
+        padding: 16px 44px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #14b8a6, #0d9488);
+        color: #0a1a1e;
+        font-size: 16px;
+        font-weight: 700;
+        font-family: 'Outfit', sans-serif;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        z-index: 1;
+        letter-spacing: 0.4px;
+        margin-bottom: 10px;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 35px rgba(20, 184, 166, 0.35);
+        background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+      }
+
+      button:active {
+        transform: translateY(0) scale(0.97);
+        box-shadow: 0 4px 15px rgba(20, 184, 166, 0.25);
+      }
+
+      #hasil {
+        margin-top: 10px;
+        position: relative;
+        z-index: 1;
+        width: 420px;
+        max-width: 90vw;
+        animation: hasilMasuk 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes hasilMasuk {
+        from {
+          opacity: 0;
+          transform: translateY(24px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .big-temp {
+        font-size: 84px;
+        font-weight: 900;
+        color: #2dd4bf;
+        margin-bottom: 6px;
+        line-height: 1;
+        text-shadow: 0 0 70px rgba(45, 212, 191, 0.12);
+        letter-spacing: -3px;
+      }
+
+      strong {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 400;
+        display: block;
+        margin-bottom: 30px;
+        text-transform: capitalize;
+        letter-spacing: 0.3px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 16px;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      th {
+        background: rgba(20, 184, 166, 0.1);
+        color: #2dd4bf;
+        padding: 14px 20px;
+        text-align: left;
+        width: 45%;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      td {
+        background: transparent;
+        padding: 14px 20px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 15px;
+        font-weight: 400;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      tr:nth-child(even) td {
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      tr:first-child th { border-radius: 16px 0 0 0; }
+      tr:first-child td { border-radius: 0 16px 0 0; }
+      tr:last-child th  { border-radius: 0 0 0 16px; border-bottom: none; }
+      tr:last-child td  { border-radius: 0 0 16px 0; border-bottom: none; }
+
+      #hasil p {
+        font-weight: 700;
+        font-size: 15px;
+        padding: 18px 22px;
+        border-radius: 14px;
+        background: rgba(239, 68, 68, 0.07);
+        border: 1px solid rgba(239, 68, 68, 0.14);
+        color: #fca5a5 !important;
+        letter-spacing: 0.2px;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        width: 500px;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        text-align: center;
+      }
+
+      .search-box {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      @media (max-width: 480px) {
+        h2 {
+          font-size: 28px;
+          margin-bottom: 24px;
+        }
+
+        .big-temp {
+          font-size: 60px;
+        }
+
+        th, td {
+          padding: 11px 14px;
+          font-size: 13px;
+        }
+
+        th {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TUGAS PRAKTIKUM 1</h1>
+
+    <h2>Informasi Cuaca</h2>
+    <input type="text" id="kota" placeholder="Masukkan nama kota" />
+    <button onclick="ambilCuaca()">Lihat Cuaca</button>
+
+    <div id="hasil"></div>
+
+    <script>
+      const apiKey = "dc4397c4810a491393e08d2b6b8c787d"; // Ganti dengan API Key masing-masing
+
+      function ambilCuaca() {
+        const namaKota = document.getElementById("kota").value;
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${namaKota}&units=metric&appid=${apiKey}&lang=id`;
+
+        fetch(url)
+          .then((response) => {
+            if (!response.ok) throw new Error("Kota tidak ditemukan!");
+            return response.json();
+          })
+          .then((data) => {
+            const suhu = data.main.temp;
+            const suhuMin = data.main.temp_min;
+            const suhuMax = data.main.temp_max;
+            const cuaca = data.weather[0].description;
+            const kelembaban = data.main.humidity;
+            const tekanan = data.main.pressure;
+            const angin = data.wind.speed;
+            const arahAngin = data.wind.deg;
+            const awan = data.clouds.all;
+            const visibility = data.visibility / 1000; // meter to km
+            const nama = data.name;
+
+            document.getElementById("hasil").innerHTML = `
+            <div>
+              <div class="big-temp">${Math.round(suhu)}°C</div>
+              <strong>${cuaca.charAt(0).toUpperCase() + cuaca.slice(1)}</strong>
+              <table>
+                <tr><th>Kota</th><td>${nama}</td></tr>
+                <tr><th>Suhu Min - Max</th><td>${suhuMin}°C - ${suhuMax}°C</td></tr>
+                <tr><th>Kelembaban</th><td>${kelembaban}%</td></tr>
+                <tr><th>Tekanan</th><td>${tekanan} mb</td></tr>
+                <tr><th>Kecepatan Angin</th><td>${angin} m/s</td></tr>
+                <tr><th>Arah Angin</th><td>${arahAngin}°</td></tr>
+                <tr><th>Tutupan Awan</th><td>${awan}%</td></tr>
+                <tr><th>Jarak Pandang</th><td>${visibility} km</td></tr>
+              </table>
+            </div>
+          `;
+          })
+          .catch((error) => {
+            document.getElementById("hasil").innerHTML =
+              `<p style="color:red">${error.message}</p>`;
+          });
+      }
+    </script>
+  </body>
+</html>

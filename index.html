@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0b1120;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -22%;
+    right: -12%;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: orb1 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -18%;
+    left: -10%;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: orb2 22s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes orb1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-60px, 45px) scale(1.15); }
+}
+
+@keyframes orb2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, -30px) scale(1.1); }
+}
+
+h1 {
+    color: #f1f5f9;
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+input {
+    width: 340px;
+    max-width: 85vw;
+    padding: 16px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f1f5f9;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.35s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 14px;
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.22);
+}
+
+input:focus {
+    border-color: rgba(20, 184, 166, 0.5);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1), 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+button {
+    padding: 16px 44px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    color: #0a1a1e;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    font-family: inherit;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(20, 184, 166, 0.35);
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 4px 15px rgba(20, 184, 166, 0.25);
+}
+
+#cuaca {
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    max-width: 90vw;
+    margin-top: 30px;
+    animation: muncul 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#cuaca h3 {
+    color: #2dd4bf;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(45, 212, 191, 0.15);
+    letter-spacing: -0.3px;
+}
+
+#cuaca p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 16px;
+    padding: 10px 16px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    transition: background 0.25s ease;
+}
+
+#cuaca p:hover {
+    background: rgba(20, 184, 166, 0.06);
+}
+
+#cuaca p:first-of-type {
+    color: #2dd4bf;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 12px 16px;
+}
+
+#hasil p {
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 16px 22px;
+    border-radius: 14px;
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.14);
+    color: #fca5a5 !important;
+    margin-top: 20px;
+    width: 400px;
+    max-width: 90vw;
+    text-align: center;
+    animation: muncul 0.4s ease;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 30px;
+        margin-bottom: 22px;
+    }
+
+    #cuaca h3 {
+        font-size: 20px;
+    }
+
+    #cuaca p:first-of-type {
+        font-size: 18px;
+    }
+}
+    </style>
+</head>
+<body>
+    
+    <h1>Informasi cuaca</h1>
+    <input type="text" id="kota" placeholder="Masukkan nama kota">
+    <button onclick="ambilCuaca()">Lihat Cuaca</button>
+
+    <div id="cuaca"></div>
+
+    <script>
+        const apiKey = 'dc4397c4810a491393e08d2b6b8c787d';
+        function ambilCuaca() {
+            const kota = document.getElementById('kota').value;
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${kota}&appid=${apiKey}&units=metric`;
+
+            fetch(url)
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("Kota tidak ditemukan!");
+            }
+            return response.json();
+        })
+        .then((data) => {
+            const suhu = data.main.temp;
+            const cuaca = data.weather[0].description;
+            const kelembaban = data.main.humidity;
+            const nama = data.name;
+
+            document.getElementById("cuaca").innerHTML = `
+                <h3>Cuaca di ${nama}</h3>
+                <p>Suhu: ${suhu}°C</p>
+                <p>Cuaca: ${cuaca}</p>
+                <p>Kelembaban: ${kelembaban}%</p>
+            `;
+        })
+        .catch((error) => {
+            document.getElementById("hasil").innerHTML = `
+                <p style="color:red">${error.message}</p>
+            `;
+        });
+}
+    </script>
+</body>
+</html>
